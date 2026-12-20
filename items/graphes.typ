@@ -689,7 +689,7 @@
 
   Dans le cas d'un arbre $T$, un parcours de $T$ part de la racine, puis pour tout sommet de $T$ explore les sommets de son sous-arbre gauche et ensuite ceux de son sous-arbre droit.
 
-  #exemple[
+  #implementation[
     Voici le code d'un parcours préfixe d'arbre en OCaml.
     ```OCaml
     let rec parcours t =
@@ -706,7 +706,7 @@
 #item("Parcours préfixe")[
   Parcours d'un arbre dans lequel on explore d'abord un noeud avant d'explorer ses enfants.
 
-  #exemple[
+  #implementation[
     Voici le code d'un parcours préfixe d'arbre en OCaml.
     ```OCaml
     let rec parcours t explore =
@@ -723,7 +723,7 @@
 #item("Parcours infixe")[
   Parcours d'un arbre dans lequel on explore d'abord les enfants du sous-arbre gauche d'un noeud, puis ce noeud avec d'explorer les enfants de son sous-arbre droit.
 
-  #exemple[
+  #implementation[
     Voici le code d'un parcours infixe d'arbre en OCaml.
     ```OCaml
     let rec parcours t explore =
@@ -740,7 +740,7 @@
 #item("Parcours suffixe")[
   Aussi appelé parcours postfixe, c'est le parcours d'un arbre dans lequel on explore d'abord les enfants d'un noeud avec d'explorer ce noeud.
 
-  #exemple[
+  #implementation[
     Voici le code d'un parcours suffixe d'arbre en OCaml.
     ```OCaml
     let rec parcours t explore =
@@ -755,11 +755,39 @@
 ]
 
 #item("Parcours en largeur")[
-  Todo
+  Un parcours en largeur, aussi appelé _bfs_ (pour _breadth first search_), est un parcours de graphe dans lequel on explore les successeurs directs d'un sommet avec d'explorer les successeurs suivants.
+
+  #code("Parcours en largeur")[
+    - *Entrée :* un graphe $G$ et un sommet $x_0$
+    - *Sortie :* l'ordre d'exploration de $G$ pour un parcours en largeur
+      - $"file" <- "créer_file"()$
+      - $"liste" <- "créer_liste"()$
+      - $"empiler"("file", x_0)$
+      - $"marquer"(x_0)$
+      - *Tant que* $"file"$ est non vide *faire*
+        - $x <- "dépiler"("file")$
+        - $"ajouter"("liste", x)$
+        - *Pour* $s$ successeur de $x$ dans $G$ *faire*
+          - *Si* $s$ non marqué *alors*
+            - $"marquer"(s)$
+            - $"empiler"("file", s)$
+      - $"renvoyer" "liste"$
+  ]
 ]
 
 #item("Parcours en profondeur")[
-  Todo
+  Un parcours en profondeur, aussi appelé _dfs_ (pour _depth first search_), est un parcours de graphe dans lequel on explore récursivement tous les successeurs d'un sommet avant de passer au suivant.
+
+  #code("Parcours en profondeur")[
+    - *Entrée :* un graphe $G$ et un sommet $x_0$
+    - *Sortie :* l'ordre d'exploration de $G$ pour un parcours en profondeur
+      - $"marquer"(x_0)$
+      - $"liste" <- "créer_liste"()$
+      - *Pour* $s$ successeur de $x$ dans $G$ *faire*
+        - *Si* $s$ non marqué *alors*
+          - $"liste" <- "concaténer"("liste", "explorer"(s))$
+      - $"renvoyer" "liste"$
+  ]
 ]
 
 #item("Arbre de décision")[
