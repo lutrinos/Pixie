@@ -803,11 +803,11 @@
 ]
 
 #item("Graphe hamiltonien")[
-  Todo
+  Graphe dans lequel il existe un cycle hamiltonien. Déterminer si un graphe est hamiltonien est un problème NP-complet.
 ]
 
-#item("Graphe semi-hamiltonien")[
-  Todo
+#item("Chemin hamiltonien")[
+  Chemin passant une unique fois par tous les sommets d'un graphe $G$. Si ce chemin est un cycle, on parle de cycle hamiltonien.
 ]
 
 #item("Ordre d'un graphe")[
@@ -823,7 +823,7 @@
 ]
 
 #item("Graphes isomorphes")[
-  Todo
+  Deux graphe $G_1$ et $G_2$ sont isomorphes s'il existe une bijection $phi$ de $G_1$ vers $G_2$ telle que $x->y$ est une arête de $G_1$ si et seulement si $phi(x)->phi(y)$ est une arête de $G_2$.
 ]
 
 #item("Distance (graphe)")[
@@ -838,15 +838,18 @@
 ]
 
 #item("Arbre enraciné")[
-  Todo
+  C'est un arbre au sens de graphe acyclique connexe, dans lequel on a fixé une racine $r$.
+
+  On peut également le voir comme un graphe orienté acyclique dans lequel tous les noeuds autres que la racine ont un unique père.
 ]
 
 #item("Graphe orienté acyclique")[
-  Todo
+  Un graphe orienté est dit acyclique s'il ne possède pas de cycle.
 ]
 
 #item("Tri topologique")[
-  Todo
+  Le tri topologique d'un graphe orienté acyclique est un ordre sur les sommets de ce graphe, tel que tout sommet est strictement plus grand que tous ses successeurs. \
+  Cet ordre est total.
 ]
 
 #item("Floyd-Warshall (algorithme de)")[
@@ -858,8 +861,7 @@
 ]
 
 #item("Clique")[
-  Sous-graphe complet.
-  Todo
+  Une $k$-clique d'un graphe $G$ est un sous-ensemble de $k$ sommets de $G$ tel que le sous-graphe induit par cet ensemble sur $G$ est complet.
 ]
 
 #item("Sommet source")[
@@ -871,7 +873,9 @@
 ]
 
 #item("Couplage")[
-  Todo
+  Un couplage d'un graphe $G = (V,E)$ est un ensemble $cal(C) subset.eq E$ tel que $ forall C_1, C_2 in cal(C), C_1 inter C_2 = emptyset $
+
+  Autrement dit, un sommet de $G$ est dans au plus une arête de $cal(C)$.
 ]
 
 #item("Chemin alternant")[
