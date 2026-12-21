@@ -62,7 +62,7 @@
   ```ocaml
   if a = b then ()
   ```
-  
+
 ]
 
 #item("Différence (égalité)")[
@@ -78,68 +78,68 @@
 #item("Boucle while")[
   Sert à répéter l'exécution d'une séquence d'instructions tant qu'une condition est vérifiée.
   - #[
-    En C, on utilise la syntaxe
-    ```C
-    while (condition) {
-      /* code */
-    }
-    ```
-    #remarque[
-      - Pour sortir précipitamment de la boucle sans vérifier la condition, on peut utiliser le mot-clé `break`.
-      - Pour revenir à la condition en sautant le reste des instructions à l'intérieur de la boucle, on peut utiliser le mot-clé `continue`.
+      En C, on utilise la syntaxe
+      ```C
+      while (condition) {
+        /* code */
+      }
+      ```
+      #remarque[
+        - Pour sortir précipitamment de la boucle sans vérifier la condition, on peut utiliser le mot-clé `break`.
+        - Pour revenir à la condition en sautant le reste des instructions à l'intérieur de la boucle, on peut utiliser le mot-clé `continue`.
+      ]
     ]
-  ]
   - #[
-    En OCaml, on utilise la syntaxe
-    ```ocaml
-    while condition do
-      (* code *)
-    done
-    ```
-    #remarque[
-      Contrairement au C, il n'y a pas moyen de sortir arbitrairement de la boucle. On pourra utiliser une référence pour reproduire ce comportement.
+      En OCaml, on utilise la syntaxe
+      ```ocaml
+      while condition do
+        (* code *)
+      done
+      ```
+      #remarque[
+        Contrairement au C, il n'y a pas moyen de sortir arbitrairement de la boucle. On pourra utiliser une référence pour reproduire ce comportement.
+      ]
     ]
-  ]
 ]
 
 #item("Boucle for")[
   Sert à répéter l'exécution d'un séquence d'instructions. Ces boucles sont surtout utilisée pour parcourir des tableaux.
   - #[
-    En C, on utilise la syntaxe
-    ```C
-    for (int i = 0; i < n; i++) {
-      /* code */
-    }
-    ```
-    pour parcourir tous les entiers de $0$ à $n-1$. \
-    #remarque[
-      - Pour sortir précipitamment de la boucle sans vérifier la condition, on peut utiliser le mot-clé `break`.
-      - Pour parcourir ces entiers dans l'ordre décroissant, on pourra commencer à $i = n - 1$ puis décrémenter $i$ tant que $i >= 0$. ```C
-        for (int i = n - 1; i >= 0; i--) {
-          /* code */
-        }
-        ```
-      - Pour revenir à la condition en sautant le reste des instructions dans la boucle, on peut utiliser le mot-clé `continue`.
+      En C, on utilise la syntaxe
+      ```C
+      for (int i = 0; i < n; i++) {
+        /* code */
+      }
+      ```
+      pour parcourir tous les entiers de $0$ à $n-1$. \
+      #remarque[
+        - Pour sortir précipitamment de la boucle sans vérifier la condition, on peut utiliser le mot-clé `break`.
+        - Pour parcourir ces entiers dans l'ordre décroissant, on pourra commencer à $i = n - 1$ puis décrémenter $i$ tant que $i >= 0$. ```C
+          for (int i = n - 1; i >= 0; i--) {
+            /* code */
+          }
+          ```
+        - Pour revenir à la condition en sautant le reste des instructions dans la boucle, on peut utiliser le mot-clé `continue`.
+      ]
     ]
-  ]
-  
+
   - #[
-    En OCaml, on utilise la syntaxe
-    ```ocaml
-    for i = 0 to n - 1 do
-      (* code *)
-    done
-    ```
-    #remarque[
-      - Attention : le dernier indice est inclus.
-      - Pour parcourir ces entiers dans l'ordre décroissant, ou pourra utiliser `downto` et intervertir les bornes. ```ocaml
-        for i = n - 1 downto 0 do
-          (* code *)
-        done
-        ```
-      - Contrairement au C, il n'y a pas moyen de sortir précipitamment de la boucle.
+      En OCaml, on utilise la syntaxe
+      ```ocaml
+      for i = 0 to n - 1 do
+        (* code *)
+      done
+      ```
+      #remarque[
+        - Attention : le dernier indice est inclus.
+        - Pour parcourir ces entiers dans l'ordre décroissant, ou pourra utiliser `downto` et intervertir les bornes. ```ocaml
+          for i = n - 1 downto 0 do
+            (* code *)
+          done
+          ```
+        - Contrairement au C, il n'y a pas moyen de sortir précipitamment de la boucle.
+      ]
     ]
-  ]
 
   Fondamentalement, en C une boucle `for` n'est rien d'autre qu'une boucle `while` déguisée. Cette boucle `for`
   ```C
@@ -186,7 +186,7 @@
 
 #item("Sanitizer")[
   Outil de programmation détectant les comportements indéfinis (`undefined behaviour`) et erreurs de mémoire notamment.
-  
+
   En C, on peut le configurer avec le flag `-fsanitize`, dont les arguments classiques sont
   - `address` pour détecter les erreurs de mémoire avec `AddressSanitizer`)
   - `undefined` pour modifier le programme à la compilation pour détecter les `undefined behaviour` à l'exécution
@@ -199,12 +199,12 @@
   - nombres différents
 ]
 
-#item("Base", related: ("Écriture en base b (non signé)"))[
+#item("Base", related: "Écriture en base b (non signé)")[
   Todo
 ]
 
 #item("Hexadécimal")[
-  En C, 
+  En C,
   ```C
   int n = 0x0000001;
   ```
@@ -214,7 +214,7 @@
 
 #item("Octet")[
   Suite de $8$ bits codant une information.
-  
+
   #exemple[
     Sur un octet, on peut stocker un nombre dans
     - $[|0, 255|]$ dans le cas d'un entier non signé.
@@ -246,7 +246,7 @@
   ]
 ]
 
-#item("Soupassement arithmétique", related: ("Dépassement arithmétique"))[
+#item("Soupassement arithmétique", related: "Dépassement arithmétique")[
   Situation lors de laquelle le résultat d'un calcul d'entiers devient plus petit que l'entier minimum stockable.
 
   #exemple[
@@ -279,16 +279,17 @@
   #remarque[
     - Le plus grand entier signé représentable est alors $2^(omega-1) -1$, et le plus petit entier signé représentable $-2^(omega-1)$.
     - L'intérêt de cette représentation, en notant  $v_omega ("b")$ la valeur non signée et $v s_omega ("b")$ la valeur signée de la suite de bits $"b"$, est qu'on peut représenter les entiers non signés de manière usuelle : $ v_omega (b) eq.triple v s_omega (b) mod 2^w $
-    - Pour obtenir le complément à deux d'un nombre négatif, on peut inverser les bits de l'écriture en binaire de sa valeur absolue, avant de lui additionner $1$. \ Cela vient du point précédent et du fait que pour tout $x >= 0$, en notant $x_"inv"$ le nombre dont on a inversé les bits dans la représentation en complément à deux, on a $ x + x_"inv" = - 1 $ et donc avec $b$ la représentation de $x$ en complément à deux $ -x &eq.triple 1 + x_"inv" &mod& 2^omega \ &eq.triple  1 + v s_omega (b_"inv") &mod& 2^omega \ &eq.triple 1 + v_omega (b_"inv") &mod& 2^omega $
+    - Pour obtenir le complément à deux d'un nombre négatif, on peut inverser les bits de l'écriture en binaire de sa valeur absolue, avant de lui additionner $1$. \ Cela vient du point précédent et du fait que pour tout $x >= 0$, en notant $x_"inv"$ le nombre dont on a inversé les bits dans la représentation en complément à deux, on a $ x + x_"inv" = - 1 $ et donc avec $b$ la représentation de $x$ en complément à deux $ -x & eq.triple 1 + x_"inv"             & mod & 2^omega \
+         & eq.triple 1 + v s_omega (b_"inv") & mod & 2^omega \
+         & eq.triple 1 + v_omega (b_"inv")   & mod & 2^omega $
   ]
 
   #exemple[
-    Avec $omega = 4$, on a $ 7 &=& - 0 dot 2^3 + 1 dot 2^2 + 1 dot 2^1 + 1 dot 2^0 \ -8  &=& - 1 dot 2^3 + 0 dot 2^2 + 0 dot 2^1 + 0 dot 2^0 $ On pose ensuite l'addition $7 + (-8)$ : $
-      0111 &\
-      + space.fig 1000 &\
-      #line(length: 3em) &\
-      1111 &\
-    $ Or $ -1 dot 2^3 + 1 dot 2^2 + 1 dot 2^1 + 1 dot 2^0 = -1 = 7 - 8 $
+    Avec $omega = 4$, on a $  7 & = & - 0 dot 2^3 + 1 dot 2^2 + 1 dot 2^1 + 1 dot 2^0 \
+    -8 & = & - 1 dot 2^3 + 0 dot 2^2 + 0 dot 2^1 + 0 dot 2^0 $ On pose ensuite l'addition $7 + (-8)$ : $               0111 & \
+      + space.fig 1000 & \
+    #line(length: 3em) & \
+                  1111 & \ $ Or $ -1 dot 2^3 + 1 dot 2^2 + 1 dot 2^1 + 1 dot 2^0 = -1 = 7 - 8 $
   ]
 ]
 
@@ -314,12 +315,12 @@
   Ce nombre est alors $ "signe" times "mantisse" times "base"^"exposant" $
 ]
 
-#item("Mantisse", related: ("Flottant"))[
+#item("Mantisse", related: "Flottant")[
   Aussi appelé significande, partie d'un flottant stockant la valeur absolue du nombre multiplié par un facteur (la base à une certaine puissance)
 ]
 
 #item("Transtypage")[
-  Conversion d'une variable d'un type vers un autre. 
+  Conversion d'une variable d'un type vers un autre.
 
   #exemple[
     ```C
@@ -382,7 +383,7 @@
   Ces fonctions permettent d'économiser de l'espace mémoire par rapport à des fonctions récursives non terminales, car l'état de la fonction appelante n'a pas besoin d'être conservée sur la pile d'exécution.
 
   #exemple[
-    
+
   ]
 ]
 
@@ -400,24 +401,54 @@
   ]
 ]
 
-#item("Opérateur adress of")[
-  Todo
+#item("Opérateur address of")[
+  En C, opérateur `&` permettant de récupérer un pointeur vers l'adresse d'une variable.
+
+  ```C
+  int x = 0;
+  int* adresse_de_x = &x;
+  ```
 ]
 
 #item("Opérateur de déréférencement")[
-  Todo
+  En C, opérateur `*` permettant de récupérer la valeur stockée à l'adresse d'un pointeur.
+
+  ```C
+  int valeur_derriere_x(int* x) {
+    return *x;
+  }
+  ```
 ]
 
 #item("Pointeur")[
-  Todo
+  En C, variable contenant l'adresse mémoire d'une autre variable. Le type d'un pointeur vers une variable de type `type` est `type*`.
 ]
 
 #item("Entrée")[
-  Todo (input C)
+  Pour lire une entrée de l'utilisateur en C, on peut utiliser la fonction `scanf`.
+
+  ```C
+  #include <stdio.h>
+
+  int main() {
+    int x;
+    scanf("%d", &x);
+
+    // x vaut dorénavant la valeur entrée par l'utilisateur
+  }
+  ```
 ]
 
 #item("Sortie")[
-  Todo (output C)
+  Pour afficher en sortie du texteen C, on peut utiliser la fonction `printf`.
+
+  ```C
+  #include <stdio.h>
+
+  int main() {
+    printf("Hello %s!", "Dodu");
+  }
+  ```
 ]
 
 #item("Fonctionnel")[
@@ -465,7 +496,7 @@
         - $v,w <- u$
         - *renvoyer* $"fusion"("tri"(v), "tri"(w))$
   ]
-  
+
   Sa complexité est $O(n log(n))$.
 ]
 
@@ -575,17 +606,17 @@
   Todo
 ]
 
-#item("Top-down", related: ("Sac à dos (problème du)"))[
+#item("Top-down", related: "Sac à dos (problème du)")[
   Approche descendante pour résoudre un problème, consistant à utiliser une relation de récurrence pour résoudre le problème sur des instances plus simples. \
   C'est une solution récursive, permettant d'éviter les calculs inutiles. On peut mémoïser les résultats des instances plus simple pour éviter de les recalculer.
 ]
 
-#item("Bottom-up", related:("Fibonacci (suite de)"))[
+#item("Bottom-up", related: "Fibonacci (suite de)")[
   Approche ascendante pour résoudre un problème, consistant à résoudre des instances de taille de plus en plus grande, jusqu'à résoudre le problème initial. \
   C'est une solution itérative, pouvant réduire la complexité spatiale.
 ]
 
-#item("Algorithme glouton", related: ("Kruskal (algorithme de)"))[
+#item("Algorithme glouton", related: "Kruskal (algorithme de)")[
   Classe d'algorithme pour des problèmes d'optimisation, qui consiste à réaliser des choix localement optimaux afin de potentiellement aboutir à une solution optimale globale. \
   Si l'algorithme donne une solution optimale il sera souvent le meilleur pour le problème. S'il donne une solution pas trop mauvaise sur un problème difficile à résoudre exactement, il peut être utile.
 
@@ -606,7 +637,7 @@
   Un programme est concurrent s'il contient plusieurs fils (unités s'exécutant chacune séquentiellement) dont les exécutions peuvent être entrelacées ou simultanées.
 ]
 
-#item("Sémaphore", related: ("Lamport (algorithme de la boulangerie de)"))[
+#item("Sémaphore", related: "Lamport (algorithme de la boulangerie de)")[
   Primitive de synchronisation. Un sémaphore est une variable entière positive ou nulle et possèdant deux opérations atomiques :
   - $"POST"$ incrémente la variable
   - $"WAIT"$ tente de décrémenter la variable. Si cela la rendrait strictement négative, le fil ayant effectué l'appel est mis en attente
@@ -617,7 +648,7 @@
 
   #remarque[
     - Un sémaphore représente donc typiquement une quantité de ressources disponibles.
-    - Il sert à garantir un comportement "premier arrivé, premier servi". 
+    - Il sert à garantir un comportement "premier arrivé, premier servi".
     - L'attente qu'une ressource soit libérée n'est pas une attente active : le fil est réellement mis en attente pour être réveillé le moment venu.
   ]
 
@@ -664,7 +695,7 @@
 
 #item("Course critique")[
   On dit qu'il y a une course critique dans un programme dès que
-  -  au moins deux fils peuvent accéder simultanément à un emplacement mémoire
+  - au moins deux fils peuvent accéder simultanément à un emplacement mémoire
   - au moins l'un de ces accès est une écriture.
 
   #remarque[En C, l'existence d'une course critique rend le programme UB (Undefined Behaviour, à éviter).
@@ -695,7 +726,7 @@
   Todo
 ]
 
-#item("Parallélisme", related: ("Concurrence"))[
+#item("Parallélisme", related: "Concurrence")[
   Fait d'exploiter la concurrence et la présence de plusieurs processeurs (unités d'exécution) pour accélérer un calcul ou programme.
 ]
 
@@ -711,7 +742,7 @@
   Todo
 ]
 
-#item("Mutex", related: ("Peterson (algorithme de)"))[
+#item("Mutex", related: "Peterson (algorithme de)")[
   Un mutex $m$, ou verrou, est une primitive de synchronisation dotée au moins de l'interface suivante :
   - une fonction $"CreateLock"()$ renvoyant un nouveau mutex initialement libre
   - une fonction $"Lock"(m)$ ne renvoyant rien, qui permet d'acquérir le verrou. Un appel à cette fonction termine au bout d'un temps indéterminé, éventuellement infini, mais quand l'appel termine le fil ayant effectué l'appel possède le verrou.
@@ -758,7 +789,7 @@
     En C, on peut utiliser `strlen` après avoir inclus `<string.h>`.
     ```C
     #include <string.h>
-    
+
     int main() {
       size_t len = strlen("Hello, world!");
     }

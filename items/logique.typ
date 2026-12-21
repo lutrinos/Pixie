@@ -54,28 +54,28 @@
     edge-stroke: black, // + .2pt,
     label-size: 500pt,
     spacing: (14pt, 20pt),
-    
+
     node((0, 0), [#math.not]),
     node((0, 1), [P], shape: fletcher.shapes.rect),
-    edge((0,0), (0,1)),
-  
+    edge((0, 0), (0, 1)),
+
     node((3, 0), [#math.and]),
     node((2, 1), [P], shape: fletcher.shapes.rect),
     node((4, 1), [Q], shape: fletcher.shapes.rect),
     edge((3, 0), (2, 1)),
     edge((3, 0), (4, 1)),
-    
+
     node((6, 0), [#math.or]),
     node((5, 1), [P], shape: fletcher.shapes.rect),
     node((7, 1), [Q], shape: fletcher.shapes.rect),
     edge((6, 0), (5, 1)),
     edge((6, 0), (7, 1)),
   )
-  
+
   #set text(size: 15pt)
   #box(scale(70%)[#diagram1])
   #set text(size: 11pt)
-  
+
   // $ { not P , space not Q, space P and Q, space P or Q } subset cal(P) $
 
   #remarque[
@@ -115,8 +115,7 @@
       [0], [0], [0],
       [0], [1], [1],
       [1], [0], [1],
-      [1], [1], [0]
-      
+      [1], [1], [0],
     )
   ]
 ]
@@ -150,7 +149,7 @@
 ]
 
 #item("Clause", related: ("Min-terme", "Max-terme"))[
-  Min-terme ou max-terme. Todo ?
+  Min-terme ou max-terme.
 ]
 
 #item("Forme normale conjonctive")[

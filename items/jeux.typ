@@ -21,11 +21,11 @@
 ]
 
 #item("Complexité arborescente")[
-  Todo
+  En théorie des jeux, c'est le nombre de parties distinctes réalisables depuis la position initiale.
 ]
 
 #item("Complexité d'espace d'états")[
-  Todo
+  En théorie des jeux, c'est le nombre d'états accessibles depuis la position initiale.
 ]
 
 #item("MinMax")[
@@ -33,10 +33,12 @@
 ]
 
 #item("Point fixe")[
-  Todo
+  Le point fixe d'une fonction $f : E --> E$ est un élément $x in E$ tel que $f(x) = x$.
+
+  En théorie des jeux, cette notion est utile pour calculer l'attracteur des joueurs.
 ]
 
-#item("Jeu à deux joueurs", related: ("Chomp (jeu de)"))[
+#item("Jeu à deux joueurs", related: "Chomp (jeu de)")[
   Un jeu à deux joueurs est un quadruplet $(G, s_0 , T_0 , T_1)$ où
   - $G = (V_0 union.sq V_1 , E)$ est un graphe orienté biparti appelé arène. Les sommets de $V_0$ sont ceux contrôlés par le joueur $0$, ceux de $V_1$ ceux contrôlés par le joueur $1$.
   - $s_0 in V$ est le sommet initial
@@ -45,10 +47,10 @@
 
   #exemple[
     Le jeu du tic-tac-toe est un exemple de jeu à deux joueurs, comme les échecs, les dames, le puissance 4, Othello...
-    
+
     #figure(
       image("../figures/jeu-tic-tac-toe.png", width: 120pt),
-      caption: [Partie de l'arène du tic-tac-toe]
+      caption: [Partie de l'arène du tic-tac-toe],
     )
   ]
 ]
@@ -66,7 +68,7 @@
 ]
 
 #item("Jeu à information parfaite")[
-  Todo
+  Jeu dans lequel il suffit de connaître l'état du graphe du jeu sur lequel on se situe pour avoir toutes les informations sur l'état de la partie.
 ]
 
 #item("Élagage alpha-beta")[
@@ -107,7 +109,9 @@
 ]
 
 #item("Chomp (jeu de)")[
-  Todo
+  Jeu dans lequel deux joueurs doivent manger une tablette de chocolat rectangulaire, dont le carré en haut à gauche est empoisonné. Ils choisissent tour à tour un carré de la tablette et mangent tous les carrés situés à droite et en dessous : celui mangeant le carré empoisonné a perdu.
+
+  #remarque[À ne pas essayer chez soi !]
 ]
 
 #item("Negamax")[
