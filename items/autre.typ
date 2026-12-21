@@ -57,12 +57,47 @@
   - $s[d:] = s[d:n]$ les éléments de la séquence après l'indice $d$
 ]
 
-#item("Master theorem")[
-  Todo
+#item("Master theorem", related: ("Karatsuba (algorithme de)"))[
+  Soit $a >= 1$ et $b > 1$ fixés, soit $f : NN -> NN$ une fonction et $T(n)$ définie sur les entier positifs par la formule de récurrence $ T(n) = f(n) + a T(n/b) $
+
+  Alors $T(n)$ peut être borné asymptotiquement par
+  - si $f(n) = O(n^(log_b (a-epsilon)))$ où $epsilon > 0$, alors $ T(n) = O(n^(log_b (a))) $
+  - si $f(n) = Theta(n^(log_b (a)))$ alors $ T(n) = Theta(n^(log_b (a))) log(n) $
+  - si $f(n) = Omega(n^(log_b (a+epsilon)))$ où $epsilon > 0$ et si $a f(n/b) <= c f(n)$ où $c < 1$ et $n$ grand, alors $ T(n) = Theta(f(n)) $
+
+  Ce résultat est particulièrement utile lorsqu'il s'agit de déterminer la complexité d'un algorithme de type "diviser pour régner", comme par exemple l'algorithme de Karatsuba.
 ]
 
-#item("Karatsuba (algorithme de)")[
-  Todo
+#item("Karatsuba (algorithme de)", related: ("Master theorem"))[
+  Algorithme utilisé pour multiplier rapidement deux nombres, il tire parti de l'observation suivante : pour tout $a,b,c,d in NN$ et pour tout $k in NN$,
+  $ (a dot 2^k + b)(c dot 2^k + d) = a c dot 2^(2k) + (a d + b c) dot 2^k + b d $
+
+  C'est un algorithme de type diviser pour régner, dont la complexité temporelle est en $O(n^(log_2 (3)))$ (obtenue grâce au théorème maître), où $n$ est la longueur des deux nombres. L'intérêt repose sur le fait qu'une multiplication naïve se fait en $O(n^2)$ tandis qu'une addition se fait en $O(n)$.
+
+  #implementation[
+    ```C
+    int karatsuba(int x, int y, int n) {
+      // Cas de base
+      if (n == 1) {
+        if (x == 1 && y == 1) return 1;
+        return 0;
+      }
+      
+      int k = n >> 1;
+
+      int a = x >> k;
+      int b = x - (a << k);
+
+      int c = y >> k;
+      int d = y - (c << k);
+
+      return 
+        (karatsuba(a, c, k) << (k + k))
+        + ((karatsuba(a, d, k) + karatsuba(b, c, k)) << k)
+        + karatsuba(b, d, k);
+    }
+    ```
+  ]
 ]
 
 #item("Sac à dos (problème du)")[
@@ -251,20 +286,52 @@
   La sémantique d'un algorithme $A$ est la fonction partielle $f : "string" -> "string"$ définie sur les $x$ pour lesquels $A(x)$ termine et alors $ f(x) = A(x) $
 ]
 
-#item("k-moyennes")[
+#item("k-moyennes", related: ("Lloyd (algorithme de)"))[
+  La notion de $k$-moyennes désigne
+  1. le problème d'optimisation suivant : étant donné un ensemble contenant $n$ points $S = {x_1, ..., x_n}$ de $RR^d$ et un entier $k$, trouver une partition $S = S_1 union.sq dot dot dot union.sq S_k $ minimisant $ sum_(i=1)^k sum_(x in S_i) ||x - mu_i||^2 $ où pour tout $i in [|1, k|]$, $mu_i$ est l'isobarycentre des points de $S_i$. Ce problème est NP-dur.
+  2. 
+]
+
+#item("Apprentissage")[
   Todo
+]
+
+#item("Apprentissage supervisé")[
+  Apprentissage dans lequel on possède un jeu d'apprentissage contenant des données étiquetées.
 ]
 
 #item("Apprentissage non supervisé")[
-  Todo
+  Apprentissage dans lequel on possède un jeu d'apprentissage contenant des données non étiquetées, qu'il va falloir par exemple partitionner en classes distinctes.
 ]
 
 #item("Clustering")[
-  Todo
+  En apprentissage, tâche consistant à regrouper des données en classes de manière à ce qu'elles soient regroupées de manière aussi homogènes que possible en le moins de groupes (ou _clusters_) possibles.
 ]
 
-#item("Lloyd (algorithme de)")[
-  Todo
+#item("Lloyd (algorithme de)", related: ("k-moyennes"))[
+  Algorithme utilisé pour trouver une solution convenable au problème des $k$-moyennes. Il consiste à :
+    - choisir $k$ points au hasard qui deviendront les premiers isobarycentres
+    - répéter jusqu'à converger sur un point fixe la procédure suivante
+      - affecter chaque point à l'ensemble du barycentre $S_i$ le plus proche
+      - mettre à jour les isobarycentre de chaque ensemble $S_i$ ainsi formé
+
+  #code("Algorithme de Lloyd")[
+    - *Entrées :* $S = {x_1, ..., x_n}$ $n$ points de $RR^d$, un entier $k > 0$
+    - *Sortie :* $S_1, ..., S_n$ tels que $S = S_1 union.sq dot dot dot union.sq S_k$
+      - $mu_1, ..., mu_k <-$ $k$ points choisis au hasard parmi $S$
+      - $S_1, ..., S_k <- emptyset, ..., emptyset$
+      - $"changed" <- "true"$
+      - *Tant que* $"changed"$ *faire*
+        - $"changed" <- "false"$
+        - *Pour* $i in [|1, k|]$ *faire*
+          - *Pour* $x in S_i$ *faire*
+            - $mu_j <- mu "le plus proche de" x$
+            - *Si* $i != j$ *alors*
+              - $S_i <- S_i without {x}$
+              - $S_j <- S_j union {x}$
+              - $"changed" <- "true"$
+      - $"Retourner" S_1, ..., S_k$
+  ]
 ]
 
 #item("Church-Turing (thèse de)")[
@@ -282,7 +349,7 @@
 #item("Clustering hiérarchique ascendant")[
   Technique d'apprentissage non supervisé, regroupant les objets en classe de manière arborescente.
 
-  #code("Clusterin hiérarchique ascendant")[
+  #code("Clustering hiérarchique ascendant")[
     - *Entrée :* un ensemble de $N$ échantillons $x_1 , ..., x_N$ non étiquetés
     - *Sortie :* bonne question
       - créer $N$ classes ${x_1}, ..., {x_N}$
@@ -337,10 +404,6 @@
   Todo
 ]
 
-#item("Apprentissage")[
-  Todo
-]
-
 #item("Manhattan (distance de)")[
   Distance consistant à additionner les différences d'abscisse et d'ordonnée de deux points : c'est la distance associée à la norme un.
 
@@ -375,7 +438,11 @@
 ]
 
 #item("Carmichael (nombre de)")[
-  Todo
+  Cela désigne des nombres "presque premiers", c'est-à-dire les nombres composés (possédant un diviseur différent de un et lui-même) vérifiant la propriété
+  $ forall a in NN, a and n = 1 ==> a^(n-1) equiv 1 mod n $
+  Soit en toutes lettres
+  $ "Pour tout" a "premier avec" n, n "divise" a^(n-1)-1 $
+  Il s'agit très précisément des entiers contredisant la réciproque du petit théorème de Fermat, il y en a d'ailleurs une infinité.
 ]
 
 #item("Barrière d'abstraction")[

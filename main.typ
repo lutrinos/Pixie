@@ -43,23 +43,23 @@
   #v(1em)
 
   #context text(size: 12pt)[
-    #context entries-count.final() entrées à la date du 
+    #context entries-count.final() entrées à la date du
     #let day(str) = datetime.today().display(str)
     #convert_days(day("[weekday]")) #day("[day]") #convert_months(int(day("[month]"))) #day("[year]")
   ]
 
-  #v(1em)
-
-  #text(size: 12pt)[
-    11 verres de sirop, 
-    4 cookies, 
-    // 0 tasses de chocolat, 
-    52h heures de travail
-  ]
+  //   #v(1em)
+  //
+  //   #text(size: 12pt)[
+  //     11 verres de sirop,
+  //     4 cookies,
+  //     // 0 tasses de chocolat,
+  //     52h heures de travail
+  //   ]
 ]
 
 #align(bottom + right)[
-  #text(size: 12pt)[#context{document.author.join(", ")}] 
+  #text(size: 12pt)[#context { document.author.join(", ") }]
 ]
 
 // Intro
@@ -88,21 +88,21 @@
   /*"Des pensées sans contenu sont vides, des intuitions sans concepts, aveugles" \ Emmanuel Kant, _Critique de la raison pure_ (traduction de 1905)
 
   #v(1em)*/
-   
+
   "An algorithm must be seen to be believed."\
   Donald Knuth, _The Art of Computer Programming, Volume 1_
 
   #v(1em)
 
-  
-  
+
+
 ]
 
 #align(center + bottom)[
   #table(columns: (0.6fr, 1fr, 0.6fr), stroke: 0pt)[][
-    Afin d'améliorer ce document n'hésitez pas à nous transmettre les éventuelles critiques, remarques ou corrections qui vous viendraient à l’esprit à sa lecture, à l'adresse : 
+    Afin d'améliorer ce document n'hésitez pas à nous transmettre les éventuelles critiques, remarques ou corrections qui vous viendraient à l’esprit à sa lecture, à l'adresse :
 
-    #{"contact@paulch.fr ou nathanti@crans.org"}
+    #{ "contact@paulch.fr ou nathanti@crans.org" }
 
     #v(1em)
 
@@ -117,7 +117,7 @@
 
 #place[#hide[#heading(level: 1)[Avant-propos]]]
 
-#set par(first-line-indent: (amount: 1.5em, all:true))
+#set par(first-line-indent: (amount: 1.5em, all: true))
 
 Nous avons réalisé ce dictionnaire comme une synthèse des notions abordées au cours des deux années de classe préparatoire MP2I puis MPI. Sans prétendre à une exhaustivité complète, nous espérons qu'il représente un condensé de ce à quoi vous serez confrontés, avec des explications simples et des exemples afin de vous aider à rapidement appréhender les différentes définitions.
 
@@ -148,13 +148,13 @@ _Ce dictionnaire est encore en cours de rédaction._
 == Liste des figures
 #outline(
   title: none,
-  target: figure.where(kind: image)
+  target: figure.where(kind: image),
 )
 
 == Liste des algorithmes
 #outline(
   title: none,
-  target: figure.where(kind: "algorithm")
+  target: figure.where(kind: "algorithm"),
 )
 
 // == Liste des entrées

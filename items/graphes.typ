@@ -9,26 +9,26 @@
   //Exemple de fletcher
   #let nodes = ("A", "B", "C", "D", "E", "F", "G")
   #let edges = (
-  	(3, 2),
-  	(4, 1),
-  	(0, 4),
-  	(3, 0),
-  	(5, 6),
+    (3, 2),
+    (4, 1),
+    (0, 4),
+    (3, 0),
+    (5, 6),
   )
-  
+
   #figure(
     diagram({
-      	for (i, n) in nodes.enumerate() {
-      		let θ = 90deg - i*360deg/nodes.len()
-      		node((θ, 14mm), n, stroke: 0.5pt, name: str(i))
-      	}
-      	for (from, to) in edges {
-      		let bend = if (to, from) in edges { 10deg } else { 0deg }
-      		// refer to nodes by label, e.g., <1>
-      		edge(label(str(from)), label(str(to)), "-", bend: bend)
-      	}
+      for (i, n) in nodes.enumerate() {
+        let θ = 90deg - i * 360deg / nodes.len()
+        node((θ, 14mm), n, stroke: 0.5pt, name: str(i))
+      }
+      for (from, to) in edges {
+        let bend = if (to, from) in edges { 10deg } else { 0deg }
+        // refer to nodes by label, e.g., <1>
+        edge(label(str(from)), label(str(to)), "-", bend: bend)
+      }
     }),
-    caption: [Exemple de graphe]
+    caption: [Exemple de graphe],
   )
 
   #remarque[
@@ -61,19 +61,19 @@
 
   #figure(caption: [Quelques graphes complets])[
     #grid(
-      columns: 6, 
-      rows: 2, 
-      column-gutter: 30pt, 
+      columns: 6,
+      rows: 2,
+      column-gutter: 30pt,
       row-gutter: 10pt,
       align: center + bottom,
       ..range(1, 7).map(n => {
         diagram({
           // Noeuds
           for i in range(1, n + 1) {
-            let theta = (if n == 2 {0deg} else if n == 4 {45deg} else {90deg}) - i * 360deg / n
+            let theta = (if n == 2 { 0deg } else if n == 4 { 45deg } else { 90deg }) - i * 360deg / n
             node((theta, 6mm), "", stroke: 0.5pt, name: str(i + 10 * n), radius: 1.5pt, fill: black)
           }
-  
+
           // Arêtes
           for i in range(1, n + 1) {
             for j in range(1, i) {
@@ -97,18 +97,18 @@
 
   #figure(
     grid(
-      columns: 4, 
-      rows: 2, 
-      column-gutter: 30pt, 
+      columns: 4,
+      rows: 2,
+      column-gutter: 30pt,
       row-gutter: 10pt,
       align: center + bottom,
       ..range(1, 5).map(n => {
         diagram({
-          for i in range(1, n  + 1) {
+          for i in range(1, n + 1) {
             node(
               (i * 1.5 / n, 0),
               radius: 1.5pt,
-              fill: black
+              fill: black,
             )
 
             if i < n {
@@ -119,7 +119,7 @@
       }),
       ..range(1, 5).map(n => $P_#n$)
     ),
-    caption: [Quelques graphes chemins]
+    caption: [Quelques graphes chemins],
   )
 ]
 
@@ -128,19 +128,19 @@
 
   #figure(caption: [Quelques graphes cycles])[
     #grid(
-      columns: 4, 
-      rows: 2, 
-      column-gutter: 30pt, 
+      columns: 4,
+      rows: 2,
+      column-gutter: 30pt,
       row-gutter: 10pt,
       align: center + bottom,
       ..range(3, 7).map(n => {
         diagram({
           // Noeuds
           for i in range(1, n + 1) {
-            let theta = (if n == 2 {0deg} else if n == 4 {45deg} else {90deg}) - i * 360deg / n
+            let theta = (if n == 2 { 0deg } else if n == 4 { 45deg } else { 90deg }) - i * 360deg / n
             node((theta, 6mm), "", stroke: 0.5pt, name: str(i + 10 * n), radius: 1.5pt, fill: black)
           }
-  
+
           // Arêtes
           for i in range(1, n) {
             edge(label(str(i + 10 * n)), label(str(i + 1 + 10 * n)))
@@ -155,29 +155,30 @@
 
 #item("Graphe biparti complet")[
   Le graphe biparti complet $K_(n,p)$ possède $n + p$ sommets, dont $n$ noirs et $p$ blancs, et une arête entre chacun des sommets noirs et chacun des sommets blancs.
-  
+
   #figure(caption: [Quelques graphes bipartis complets])[
     #let bipartis = ((2, 2), (2, 3), (3, 3))
     #grid(
-      columns: 3, 
-      rows: 2, 
-      column-gutter: 35pt, 
+      columns: 3,
+      rows: 2,
+      column-gutter: 35pt,
       row-gutter: 10pt,
       align: center + bottom,
       ..bipartis.map(biparti => {
         diagram({
           let n = biparti.at(0)
           let k = biparti.at(1)
-  
-          let draw-line(n, y, len, id, col) = { // n >= 2
-            let start = - len / 2
+
+          let draw-line(n, y, len, id, col) = {
+            // n >= 2
+            let start = -len / 2
             let step = (len) / (n - 1)
-  
+
             for i in range(n) {
-              node((start + i * step, y), "", radius: 4pt,stroke: 1pt, fill: col, name: str(i + 10 * id))
+              node((start + i * step, y), "", radius: 4pt, stroke: 1pt, fill: col, name: str(i + 10 * id))
             }
           }
-          
+
           draw-line(n, 0cm, n * 0.7cm, 0, white)
           draw-line(k, -1cm, k * 0.7cm, 1, black)
 
@@ -195,7 +196,7 @@
       //       let theta = (if n == 2 {0deg} else if n == 4 {45deg} else {90deg}) - i * 360deg / n
       //       node((theta, 6mm), "", stroke: 0.5pt, name: str(i + 10 * n), radius: 1.5pt, fill: black)
       //     }
-  
+
       //     // Arêtes
       //     for i in range(1, n) {
       //       edge(label(str(i + 10 * n)), label(str(i + 1 + 10 * n)))
@@ -204,7 +205,6 @@
       //   })
       // }),
       ..bipartis.map(biparti => $K_(#biparti.at(0), #biparti.at(1))$),
-      
     )
   ]
 ]
@@ -213,13 +213,13 @@
   Graphe représentant les chemins pouvant être suivi par un programme durant son exécution.\
   On l'abrège parfois par CFG pour _control flow graph_.
 
-  #exemple[    
+  #exemple[
     ```C
     int i = 0;
     while (i <= 10) {
       printf("Étape %d\n", i);
       if (i <= 5) {
-        i += 2; 
+        i += 2;
       } else {
         i++;
       }
@@ -233,33 +233,43 @@
       diagram(
         spacing: (14pt, 16pt),
         node-stroke: 1pt,
-        node((0,0), [`int i = 0;`], corner-radius: 2pt),
+        node((0, 0), [`int i = 0;`], corner-radius: 2pt),
         edge("-|>"),
-        node((0,1), align(center)[
-         `if (i <= 10)`
-       ], shape: diamond),
+        node(
+          (0, 1),
+          align(center)[
+            `if (i <= 10)`
+          ],
+          shape: diamond,
+        ),
         edge("d", "-|>", [Oui]),
-       edge("r,b,b,b,b,b,l", "-|>", [Non], label-pos: 0.1),
-       node((0, 6), [`printf("Enfin terminé \n");`], corner-radius: 2pt),
-       node((0, 2), [`printf("Étape %d\n", i);`], corner-radius: 2pt),
+        edge("r,b,b,b,b,b,l", "-|>", [Non], label-pos: 0.1),
+        node((0, 6), [`printf("Enfin terminé \n");`], corner-radius: 2pt),
+        node((0, 2), [`printf("Étape %d\n", i);`], corner-radius: 2pt),
         edge("-|>"),
-       node((0, 3), align(center)[
-         `if (i <= 5)`
-       ], shape: diamond),
+        node(
+          (0, 3),
+          align(center)[
+            `if (i <= 5)`
+          ],
+          shape: diamond,
+        ),
         edge("d", "-|>", [Oui]),
-       edge("l", "-|>", [Non]),
-       node((-1, 3), [`i++;`], corner-radius: 2pt),
-       edge("l,u,u,r,r", "-|>"),
-       node((0, 4), [`i += 2;`], corner-radius: 2pt),
-       edge("d,l,l,u,u", "-")
+        edge("l", "-|>", [Non]),
+        node((-1, 3), [`i++;`], corner-radius: 2pt),
+        edge("l,u,u,r,r", "-|>"),
+        node((0, 4), [`i += 2;`], corner-radius: 2pt),
+        edge("d,l,l,u,u", "-"),
       ),
-      caption: [Exemple de graphe de flot de contrôle]
+      caption: [Exemple de graphe de flot de contrôle],
     )
   ]
 ]
 
-#item("Graphe intervalle")[
-  Todo.
+#item("Graphe d'intervalles")[
+  Soient $I_1, ..., I_n subset.eq RR$ des intervalles. Le graphes d'intervalles $G=(V,E)$ correspondant est le graphe non orienté tel quel
+  - $V = {I_1, ..., I_n}$
+  - Pour tous $i != j in [|1, n|]$, on a l'équivalence $ I_i inter I_j != emptyset <==> {I_i, I_j} in E $
 ]
 
 #item("Chemin simple")[
@@ -283,52 +293,40 @@
 
 #item("Arbre", related: ("Graphe",))[
   - Graphe acyclique et connexe. #figure(
-    diagram({
-      let edges = (
-      	(0, 2),
-       (2, 3),
-       (2, 1),
-       (0, 5),
-       (5, 4),
-       (5, 6),
-       (6, 7),
-       (0, 10),
-       (10, 11),
-       (10, 9),
-       (10, 8)
-      )
+      diagram({
+        let edges = ((0, 2), (2, 3), (2, 1), (0, 5), (5, 4), (5, 6), (6, 7), (0, 10), (10, 11), (10, 9), (10, 8))
 
-      	for i in range(0, 12) {
-      		let θ = 90deg - i*360deg/11
+        for i in range(0, 12) {
+          let θ = 90deg - i * 360deg / 11
           let radius = if i == 0 { 0mm } else { 14mm }
-      		node((θ, radius), "", fill: black, radius: 2pt, stroke: 0.5pt, name: str(i))
-      	}
-       
-      	for (from, to) in edges {
-      		let bend = if (to, from) in edges { 10deg } else { 0deg }
-      		// refer to nodes by label, e.g., <1>
-      		edge(label(str(from)), label(str(to)), "-", bend: bend)
-      	}
-    }),
-    caption: [Arbre]
-  )
+          node((θ, radius), "", fill: black, radius: 2pt, stroke: 0.5pt, name: str(i))
+        }
+
+        for (from, to) in edges {
+          let bend = if (to, from) in edges { 10deg } else { 0deg }
+          // refer to nodes by label, e.g., <1>
+          edge(label(str(from)), label(str(to)), "-", bend: bend)
+        }
+      }),
+      caption: [Arbre],
+    )
   - Structure de données informatique, ensemble de nœuds qui ont chacun tout au plus un seul ancêtre chacun et un nombre quelconque de descendants.
   - Ensemble fini $A$ muni d'une relation binaire $->$ telle que
     - il existe un unique élément $r$ (la racine) vérifiant $ forall x in A, x arrow.not r $
     - pour tout élément $x$ de $A$, il existe un unique père : $ forall x in A without {r}, exists ! y in A, y -> x $
     - tout élément $x in A without {r}$ est relié à la racine : $ forall x in A without {r}, exists n in NN, x_1, ..., x_n in A, r -> x_1 -> ... -> x $
   - Végétal haut de plus de 7 mètres, dont la tige, appelée fût ou tronc, ne se garnit de branches et de feuilles qu’à une certaine hauteur. La partie constituée par les branches et les feuilles s’appelle houppier. #figure(
-    image("../figures/arbre-nature.jpg", height: 80pt),
-    caption: [Arbre dans la nature]
-  )
-  
+      image("../figures/arbre-nature.jpg", height: 80pt),
+      caption: [Arbre dans la nature],
+    )
+
 ]
 
 #item("Forêt")[
   Graphe acyclique. Un graphe est une forêt si et seulement si chacune de ses composantes connexes est un arbre.
 ]
 
-#item("Arbre couvrant", related: ("Kruskal (algorithme de)"))[
+#item("Arbre couvrant", related: "Kruskal (algorithme de)")[
   Soit $G = (V, E)$ un graphe. Un arbre couvrant de $G$ est un sous-graphe $H = (V_H, E_H)$ de $G$ tel que :
   - $H$ est un arbre
   - $V_H = V$
@@ -351,13 +349,13 @@
 ]
 
 #item("Arbre couvrant minimal", related: ("Kruskal (algorithme de)",))[
-  Soit $H$ un sous-graphe de $G$. $H$ est un arbre couvrant minimal de $G$ si $rho(H)$ est minimal parmi les poids des arbres couvrants de $G$.  
+  Soit $H$ un sous-graphe de $G$. $H$ est un arbre couvrant minimal de $G$ si $rho(H)$ est minimal parmi les poids des arbres couvrants de $G$.
 ]
 
 
 #item("Kruskal (algorithme de)", related: ("Composante connexe",))[
   Algorithme calculant un arbre couvrant minimal d'un graphe connexe.
-  
+
   #code("Algorithme de Kruskal")[
     - *Entrées :* un graphe connexe $G = (V, E)$
     - *Sorties :* un arbre couvrant $T$ de $G$
@@ -387,9 +385,11 @@
     )[
       #let nodes = (1, 2, 3, 4)
       #let edges = (
-        (1, 2), (1, 4),
+        (1, 2),
+        (1, 4),
         (2, 1),
-        (3, 1), (3, 4),
+        (3, 1),
+        (3, 4),
       )
 
       #diagram({
@@ -399,18 +399,18 @@
         }
 
         for (from, to) in edges {
-          let bend = if (to, from) in edges {15deg} else {0deg}
+          let bend = if (to, from) in edges { 15deg } else { 0deg }
           edge(label(str(from)), label(str(to)), "-|>", bend: bend)
         }
       })
     ][
       $
-      mat(
-        0, 1, 0, 1;
-        1, 0, 0, 0;
-        1, 0, 0, 1;
-        0, 0, 0, 0
-      )
+        mat(
+          0, 1, 0, 1;
+          1, 0, 0, 0;
+          1, 0, 0, 1;
+          0, 0, 0, 0
+        )
       $
     ]
   ]
@@ -438,13 +438,13 @@
       })
     ][
       $
-      mat(
-        0, 1, 0, 0, 0;
-        1, 0, 0, 1, 1;
-        0, 0, 0, 1, 0;
-        0, 1, 1, 0, 0;
-        0, 1, 0, 0, 0
-      )
+        mat(
+          0, 1, 0, 0, 0;
+          1, 0, 0, 1, 1;
+          0, 0, 0, 1, 0;
+          0, 1, 1, 0, 0;
+          0, 1, 0, 0, 0
+        )
       $
     ]
   ]
@@ -534,8 +534,8 @@
   ]
 ]
 
-#item("Composante fortement connexe", related: ("Kosaraju (algorithme de)"))[
-  La relation $tilde$ définie sur les sommets d'un graphe orienté $G$ par $ x tilde y <=> (x "accessible depuis" y "et" y "accessible depuis" x) $ est une relation d'équivalence. 
+#item("Composante fortement connexe", related: "Kosaraju (algorithme de)")[
+  La relation $tilde$ définie sur les sommets d'un graphe orienté $G$ par $ x tilde y <=> (x "accessible depuis" y "et" y "accessible depuis" x) $ est une relation d'équivalence.
   Les graphes induits par ses classes d'équivalence sont appelées les composantes fortement connexe de $G$.
 
   #remarque[
@@ -556,7 +556,7 @@
   Un graphe non orienté $G$ est dit connexe si pour tous sommets $u$ et $v$ de $G$, il existe un chemin entre $u$ et $v$.
 ]
 
-#item("Graphe fortement connexe", related: ("Composante fortement connexe"))[
+#item("Graphe fortement connexe", related: "Composante fortement connexe")[
   Un graphe orienté $G$ est dit fortement connexe si, pour tout couple de sommets  $(u, v)$ de $G$, il existe un chemin de $u$ vers $v$.
 ]
 
@@ -645,7 +645,7 @@
   Arbre dont tous les nœuds possèdent zéro ou deux fils.
 
   #remarque[
-    - Un arbre binaire strict de hauteur $h$ a au moins $2h+1$ nœud (cas particulier d'un peigne). 
+    - Un arbre binaire strict de hauteur $h$ a au moins $2h+1$ nœud (cas particulier d'un peigne).
   ]
 ]
 
@@ -656,12 +656,12 @@
   - soit de la forme $N(x, g, d)$ où $g$ et $d$ sont des arbres binaires parfaits de même hauteur
 ]
 
-#item("Arbre binaire complet")[
-  Todo
+#item("Arbre binaire complet", related: "Arbre binaire")[
+  Arbre binaire dont tous les nœuds ont exactement zéro ou deux fils.
 ]
 
-#item("Arbre binaire de recherche")[
-  Aussi appelé ABR. Todo
+#item("Arbre binaire de recherche", related: "Arbre binaire")[
+  Arbre binaire tel que pour tout noeud $x$, tous les éléments de son sous-arbre gauche ont une clé inférieure à $x$, et tous les éléments de son sous-arbre droit ont une clé supérieure à $x$.
 ]
 
 #item("Arbre rouge-noir")[
@@ -685,27 +685,109 @@
 ]
 
 #item("Parcours de graphe")[
-  Todo
+  C'est un algorithme explorant l'ensemble des sommets d'un graphe, souvent à partir d'un sommet initial.
+
+  Dans le cas d'un arbre $T$, un parcours de $T$ part de la racine, puis pour tout sommet de $T$ explore les sommets de son sous-arbre gauche et ensuite ceux de son sous-arbre droit.
+
+  #implementation[
+    Voici le code d'un parcours préfixe d'arbre en OCaml.
+    ```OCaml
+    let rec parcours t =
+      match t with
+      | F(x) -> Printf.printf "%d\n" x
+      | N(x, g, d) ->
+        Printf.printf "%d\n" x;
+        parcours g;
+        parcours d;
+    ```
+  ]
 ]
 
 #item("Parcours préfixe")[
-  Todo
+  Parcours d'un arbre dans lequel on explore d'abord un noeud avant d'explorer ses enfants.
+
+  #implementation[
+    Voici le code d'un parcours préfixe d'arbre en OCaml.
+    ```OCaml
+    let rec parcours t explore =
+      match t with
+      | F(x) -> explore x
+      | N(x, g, d) ->
+        explore x;
+        parcours g explore;
+        parcours d explore;
+    ```
+  ]
 ]
 
 #item("Parcours infixe")[
-  Todo
+  Parcours d'un arbre dans lequel on explore d'abord les enfants du sous-arbre gauche d'un noeud, puis ce noeud avec d'explorer les enfants de son sous-arbre droit.
+
+  #implementation[
+    Voici le code d'un parcours infixe d'arbre en OCaml.
+    ```OCaml
+    let rec parcours t explore =
+      match t with
+      | F(x) -> explore x
+      | N(x, g, d) ->
+        parcours g explore;
+        explore x;
+        parcours d explore;
+    ```
+  ]
 ]
 
 #item("Parcours suffixe")[
-  Todo
+  Aussi appelé parcours postfixe, c'est le parcours d'un arbre dans lequel on explore d'abord les enfants d'un noeud avec d'explorer ce noeud.
+
+  #implementation[
+    Voici le code d'un parcours suffixe d'arbre en OCaml.
+    ```OCaml
+    let rec parcours t explore =
+      match t with
+      | F(x) -> explore x
+      | N(x, g, d) ->
+        parcours g explore;
+        parcours d explore;
+        explore x;
+    ```
+  ]
 ]
 
 #item("Parcours en largeur")[
-  Todo
+  Un parcours en largeur, aussi appelé _bfs_ (pour _breadth first search_), est un parcours de graphe dans lequel on explore les successeurs directs d'un sommet avec d'explorer les successeurs suivants.
+
+  #code("Parcours en largeur")[
+    - *Entrée :* un graphe $G$ et un sommet $x_0$
+    - *Sortie :* l'ordre d'exploration de $G$ pour un parcours en largeur
+      - $"file" <- "créer_file"()$
+      - $"liste" <- "créer_liste"()$
+      - $"empiler"("file", x_0)$
+      - $"marquer"(x_0)$
+      - *Tant que* $"file"$ est non vide *faire*
+        - $x <- "dépiler"("file")$
+        - $"ajouter"("liste", x)$
+        - *Pour* $s$ successeur de $x$ dans $G$ *faire*
+          - *Si* $s$ non marqué *alors*
+            - $"marquer"(s)$
+            - $"empiler"("file", s)$
+      - $"renvoyer" "liste"$
+  ]
 ]
 
 #item("Parcours en profondeur")[
-  Todo
+  Un parcours en profondeur, aussi appelé _dfs_ (pour _depth first search_), est un parcours de graphe dans lequel on explore récursivement tous les successeurs d'un sommet avant de passer au suivant.
+
+  #code("Parcours en profondeur")[
+    - *Entrée :* un graphe $G$ et un sommet $x_0$
+    - *Sortie :* l'ordre d'exploration de $G$ pour un parcours en profondeur
+      - $"marquer"(x_0)$
+      - $"liste" <- "créer_liste"()$
+      - *Pour* $s$ successeur de $x$ dans $G$ *faire*
+        - *Si* $s$ non marqué *alors*
+          - $"liste" <- "concaténer"("liste", "explorer"(s))$
+      - $"renvoyer" "liste"$
+  ]
 ]
 
 #item("Arbre de décision")[
@@ -721,11 +803,11 @@
 ]
 
 #item("Graphe hamiltonien")[
-  Todo
+  Graphe dans lequel il existe un cycle hamiltonien. Déterminer si un graphe est hamiltonien est un problème NP-complet.
 ]
 
-#item("Graphe semi-hamiltonien")[
-  Todo
+#item("Chemin hamiltonien")[
+  Chemin passant une unique fois par tous les sommets d'un graphe $G$. Si ce chemin est un cycle, on parle de cycle hamiltonien.
 ]
 
 #item("Ordre d'un graphe")[
@@ -741,7 +823,7 @@
 ]
 
 #item("Graphes isomorphes")[
-  Todo
+  Deux graphe $G_1$ et $G_2$ sont isomorphes s'il existe une bijection $phi$ de $G_1$ vers $G_2$ telle que $x->y$ est une arête de $G_1$ si et seulement si $phi(x)->phi(y)$ est une arête de $G_2$.
 ]
 
 #item("Distance (graphe)")[
@@ -756,15 +838,18 @@
 ]
 
 #item("Arbre enraciné")[
-  Todo
+  C'est un arbre au sens de graphe acyclique connexe, dans lequel on a fixé une racine $r$.
+
+  On peut également le voir comme un graphe orienté acyclique dans lequel tous les noeuds autres que la racine ont un unique père.
 ]
 
 #item("Graphe orienté acyclique")[
-  Todo
+  Un graphe orienté est dit acyclique s'il ne possède pas de cycle.
 ]
 
 #item("Tri topologique")[
-  Todo
+  Le tri topologique d'un graphe orienté acyclique est un ordre sur les sommets de ce graphe, tel que tout sommet est strictement plus grand que tous ses successeurs. \
+  Cet ordre est total.
 ]
 
 #item("Floyd-Warshall (algorithme de)")[
@@ -776,8 +861,7 @@
 ]
 
 #item("Clique")[
-  Sous-graphe complet.
-  Todo
+  Une $k$-clique d'un graphe $G$ est un sous-ensemble de $k$ sommets de $G$ tel que le sous-graphe induit par cet ensemble sur $G$ est complet.
 ]
 
 #item("Sommet source")[
@@ -789,7 +873,9 @@
 ]
 
 #item("Couplage")[
-  Todo
+  Un couplage d'un graphe $G = (V,E)$ est un ensemble $cal(C) subset.eq E$ tel que $ forall C_1, C_2 in cal(C), C_1 inter C_2 = emptyset $
+
+  Autrement dit, un sommet de $G$ est dans au plus une arête de $cal(C)$.
 ]
 
 #item("Chemin alternant")[
@@ -837,6 +923,6 @@
 
   #code("Algorithme de Bellman-Ford")[
     - *Entrée :* un graphe $G = (V, E)$
-    - *Sortie :* 
+    - *Sortie :*
   ]
 ]

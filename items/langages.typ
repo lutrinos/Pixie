@@ -18,10 +18,12 @@
 
 #item("Longueur d'un mot")[
   Nombre de lettres dans ce mot :
-  $ cases(
-    abs(epsilon) = 0,
-    abs(m_1...m_n) = n
-  ) $
+  $
+    cases(
+      abs(epsilon) = 0,
+      abs(m_1...m_n) = n
+    )
+  $
 ]
 
 #item("Concaténation de mots")[
@@ -48,10 +50,12 @@
 
 #item("Puissance d'un mot")[
   Pour $u in Sigma^*$ et $n >= 0$, on définit $u^n$ par :
-  $ cases(
-    u^0 = epsilon,
-    u^(n + 1) = u dot u^n
-  ) $
+  $
+    cases(
+      u^0 = epsilon,
+      u^(n + 1) = u dot u^n
+    )
+  $
 
   #exemple[
     $(a b)^3 = a b a b a b$.
@@ -85,13 +89,17 @@
 #item("Langage algébrique")[
   Langage engendré par une grammaire sans contexte.
 
-    #remarque[
+  #remarque[
     Les langages rationnels sont stables par concaténation, union et étoile de Kleene.
   ]
 
   #exemple[
     ${a^n b^n thick | thick n >= 0}$ est algébrique, dont la grammaire est
-    $ V &= {S} \ Sigma &= {a,b} \ R &= { S -> epsilon, S -> a S b } $
+    $
+          V & = {S} \
+      Sigma & = {a,b} \
+          R & = { S -> epsilon, S -> a S b }
+    $
   ]
 ]
 
@@ -139,13 +147,13 @@
     ```C
     bool est_palindrome(char* str) {
       int n = strlen(str);
-      
+
       for (int i = 0; i < n / 2; i++) {
         if (str[i] != str[n - 1 - i]) {
           return false;
         }
       }
-      
+
       return true;
     }
     ```
@@ -181,17 +189,16 @@
 ]
 
 #item("Sous-mot")[
-  Soit $u, v in Sigma^*$, avec $ u = u_1 ... u_n  "où" n = abs(u) $
+  Soit $u, v in Sigma^*$, avec $ u = u_1 ... u_n "où" n = abs(u) $
   On dit que $u$ est un sous-mot de $v$ s'il existe des mots $t_0 , ..., t_n$ tels que $ v = t_0 dot u_1 dot t_1 dot u_2 dot dot dot t_(n-1) dot u_n dot t_n $
   Autrement dit $u$ est composé des lettres de $v$ en conservant leur ordre.
 ]
 
 #item("Levi (lemme de)")[
+  // Todo : schéma
   Soient $u, v, x, y in Sigma^*$ tels que $u dot v = x dot y$. Il existe un unique mot $t$ tel que :
   - soit $u = x dot t$ et $y = t dot v$
   - soit $x = u dot t$ et $v = t dot y$.
-
-  Todo schéma
 ]
 
 #item("Étoile de Kleene")[
@@ -386,7 +393,8 @@
 
 #item("Code binaire")[
   Un code binaire sur l'alphabet $Sigma$ est une application injective $ f : Sigma -> {0, 1}^* without {epsilon} $
-  Elle code un caractère par une suite finie non vide de $0$ et de $1$. On lui associe son extension $ tilde(f) : Sigma^* &->& {0,1}^* \ a_1 ... a_n &mapsto& f(a_1) ... f(a_n) $
+  Elle code un caractère par une suite finie non vide de $0$ et de $1$. On lui associe son extension $ tilde(f) : Sigma^* & ->     &           {0,1}^* \
+         a_1 ... a_n & mapsto & f(a_1) ... f(a_n) $
 ]
 
 #item("Code préfixe")[
@@ -410,7 +418,9 @@
   Un code binaire est ambigu s'il n'est pas uniquement déchiffrable : il existe deux mots différents donnant le même code.
 
   #exemple[
-    Le code binaire $f$ sur ${a, b, c}$ défini par $ f(a) &= 1 \ f(b)  &= 0 \ f(c) &= 10 $ est ambigu. Notamment $ f(a b) = f(c) $
+    Le code binaire $f$ sur ${a, b, c}$ défini par $ f(a) & = 1 \
+    f(b) & = 0 \
+    f(c) & = 10 $ est ambigu. Notamment $ f(a b) = f(c) $
   ]
 ]
 
